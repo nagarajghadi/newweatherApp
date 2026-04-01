@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      .container {
+        margin: auto;
+        height: 500px;
+        width: 500px;
+        border: 2px solid red;
+      }
+      #btn {
+        width: 30%;
+        margin-left: 200px;
+        padding: 5px 10px;
+        font-size: 1.1rem;
+      }
+      #otp span {
+        display: inline-block;
+        height: 80px;
+        width: 80px;
+        margin: 20px;
+        border-radius: 50%;
+        border: lightgrey 10px solid;
+        border-top-color: #f1c40f;
+        animation: anim 1s linear infinite;
+      }
+
+      #otp {
+        height: 100px;
+        font-size: 2.4rem;
+        font-weight: bold;
+        margin: 0 auto;
+        color: grey;
+        letter-spacing: 5px;
+        display: grid;
+        place-content: center;
+      }
+
+      @keyframes anim {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>OTP Generator</h2>
+
+      <!-- display OTP -->
+      <div id="otp">
+        <!-- w'll get loader here -->
+      </div>
+
+      <button id="btn" onclick="otp_generate()">Get OTP</button>
+    </div>
+
+    <script>
+      let btn = document.getElementById("btn");
+
+      function otp_generate() {
+        let otpshow = document.getElementById("otp");
+        let digits = "0123456789";
+        let otp = "";
+
+        // generate a random otp number
+        for (let i = 0; i < 6; i++) {
+          otp += digits[Math.floor(Math.random() * 10)];
+        }
+
+        otpshow.innerHTML = "<span></span>";
+
+        // display otp after one second
+
+        setTimeout(() => {
+          otpshow.innerHTML = otp;
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>
